@@ -1,0 +1,222 @@
+================================================================================
+                    CUSTOMER DASHBOARD SETUP GUIDE
+================================================================================
+
+QUICK SETUP STEPS:
+==================
+
+1. CREATE DATABASE TABLES
+   ------------------------
+   Option A: Using phpMyAdmin
+      - Open http://localhost/phpmyadmin
+      - Select your database (bluelife_db)
+      - Click "SQL" tab
+      - Open file: create_orders_table.sql
+      - Copy all content and paste into SQL box
+      - Click "Go" button
+   
+   Option B: Using Command Line
+      mysql -u root -p bluelife_db < create_orders_table.sql
+
+2. VERIFY DATABASE CONNECTION
+   ---------------------------
+   - Open: db_connection.php
+   - Check settings:
+     * Host: localhost
+     * Database: bluelife_db
+     * Username: root
+     * Password: (your MySQL password)
+
+3. TEST THE SYSTEM
+   ---------------
+   Step 1: Login
+      - Go to: http://localhost/system/login.php
+      - Login with your account
+   
+   Step 2: Add to Cart
+      - Go to: http://localhost/system/products.php
+      - Click "CHOOSE PRODUCT"
+      - Select quantity
+      - Click "Add to Cart"
+   
+   Step 3: Checkout
+      - Click cart icon in navigation
+      - Review your items
+      - Click "Checkout" button
+      - Wait for success message
+   
+   Step 4: View Orders
+      - Click profile icon in navigation
+      - OR go to: http://localhost/system/customer_dashboard.php
+      - Click "My Orders" in sidebar
+      - Your order should appear!
+
+4. NAVIGATION ICONS
+   ----------------
+   When logged in, you'll see TWO icons in navigation:
+   
+   🛒 Cart Icon    - Click to view cart
+   👤 Profile Icon - Click to view dashboard
+
+================================================================================
+
+WHAT WAS CREATED:
+================
+
+FILES:
+------
+✅ customer_dashboard.php       - Customer dashboard page
+✅ checkout_handler.php          - Processes orders
+✅ get_orders.php                - Gets order history
+✅ db_connection.php             - Database connection
+✅ create_orders_table.sql       - SQL to create tables
+✅ css/customer_dashboard.css    - Dashboard styling
+✅ js/customer_dashboard.js      - Dashboard functions
+
+UPDATED FILES:
+--------------
+✅ home.php         - Added profile icon
+✅ aboutus.php      - Added profile icon
+✅ products.php     - Added profile icon
+✅ js/cart.js       - Updated checkout function
+
+DATABASE TABLES:
+----------------
+✅ orders       - Stores order information
+✅ order_items  - Stores order product details
+
+================================================================================
+
+FEATURES:
+=========
+
+CUSTOMER DASHBOARD:
+-------------------
+📱 Profile Section
+   - View email & user ID
+   - Edit name, phone, address
+   - Save personal information
+
+📦 Orders Section
+   - View all your orders
+   - See order numbers
+   - Check order status
+   - View order items
+   - See total amounts
+   - Sort by date
+
+CHECKOUT SYSTEM:
+----------------
+✅ Add products to cart
+✅ Select quantities
+✅ Review cart
+✅ Click checkout
+✅ Order saved to database
+✅ Cart automatically clears
+✅ Success message with order number
+✅ Link to view orders
+
+================================================================================
+
+HOW TO USE:
+===========
+
+FOR CUSTOMERS:
+--------------
+1. Login to your account
+2. Browse products page
+3. Add items to cart with quantities
+4. Click cart icon to review
+5. Click "Checkout" button
+6. See success message
+7. Click profile icon to view dashboard
+8. Go to "My Orders" to see order history
+
+ORDER STATUS:
+-------------
+🟡 PENDING     - Order just placed
+🔵 PROCESSING  - Order being prepared
+🟢 DELIVERED   - Order completed
+🔴 CANCELLED   - Order cancelled
+
+================================================================================
+
+TROUBLESHOOTING:
+================
+
+PROBLEM: Tables not found
+SOLUTION: Run create_orders_table.sql in phpMyAdmin
+
+PROBLEM: Orders not saving
+SOLUTION: Check db_connection.php settings
+
+PROBLEM: Profile icon not showing
+SOLUTION: Make sure you're logged in
+
+PROBLEM: Can't checkout
+SOLUTION: Make sure you have items in cart and you're logged in
+
+PROBLEM: Orders not loading
+SOLUTION: Check database connection and make sure tables exist
+
+================================================================================
+
+TESTING CHECKLIST:
+==================
+
+□ Database tables created (orders, order_items)
+□ Can login successfully
+□ Can add products to cart
+□ Cart icon shows item count
+□ Profile icon appears when logged in
+□ Can click checkout and see success message
+□ Order appears in database
+□ Can view orders in customer dashboard
+□ Order details are correct
+□ Cart clears after checkout
+
+================================================================================
+
+NEXT STEPS:
+===========
+
+✨ Your system is ready to use!
+
+To start using:
+1. Run the SQL script (create_orders_table.sql)
+2. Login to your account
+3. Start shopping!
+
+To customize:
+- Edit css/customer_dashboard.css for styling
+- Modify customer_dashboard.php for layout
+- Update order statuses in admin panel (future)
+
+================================================================================
+
+IMPORTANT NOTES:
+================
+
+⚠️  Make sure XAMPP MySQL is running
+⚠️  Database name must be: bluelife_db
+⚠️  Users table must exist with 'id' and 'email' fields
+⚠️  Session must be started (already handled)
+⚠️  User must be logged in to use cart and checkout
+
+================================================================================
+
+SUPPORT:
+========
+
+If you need help:
+1. Check browser console (F12) for errors
+2. Check PHP error logs
+3. Verify all files are in correct locations
+4. Make sure database exists and tables are created
+5. Clear browser cache and cookies
+
+================================================================================
+
+Happy selling! 🎉
+
+================================================================================

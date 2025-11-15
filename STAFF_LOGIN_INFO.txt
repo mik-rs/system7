@@ -1,0 +1,141 @@
+╔═══════════════════════════════════════════════════════════════╗
+║          STAFF MANAGEMENT - LOGIN CREDENTIALS                 ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📋 DEFAULT ADMIN ACCOUNT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Email:    admin@bluelife.com
+Password: password
+Role:     Admin
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  IMPORTANT: Change this password after first login!
+
+
+🔐 HOW THE LOGIN SYSTEM WORKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Login checks STAFF_ACCOUNTS table first
+   → For staff/admin users
+   → Uses hashed passwords (secure)
+   → Redirects to: dashboard.php
+
+2. If not found, checks USERINFO table
+   → For customer users
+   → Supports both hashed and plain passwords
+   → Redirects to: home.php
+
+
+📝 SETUP CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Step 1: Run SQL script
+   - Open phpMyAdmin
+   - Select 'system' database
+   - Go to SQL tab
+   - Copy entire content from: sql/create_staff_table.sql
+   - Click Execute
+
+✅ Step 2: Test default admin login
+   - Go to: http://localhost/system/login.php
+   - Email: admin@bluelife.com
+   - Password: password
+   - Should redirect to dashboard.php
+
+✅ Step 3: Add more staff
+   - Login as admin
+   - Go to Staff Management
+   - Click "Add New Staff"
+   - Fill in details and save
+
+
+🎯 FEATURES AVAILABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Add new staff members
+✓ Edit staff details
+✓ Remove staff (with safety checks)
+✓ Search by name/email/role
+✓ Filter by role (admin/staff)
+✓ Filter by status (active/inactive/on_leave)
+✓ View real-time statistics
+✓ Password management
+
+
+🔒 SECURITY FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Passwords are hashed (bcrypt)
+✓ Admin-only access to Staff Management
+✓ Cannot delete yourself
+✓ Cannot delete the only admin
+✓ Email uniqueness validation
+✓ SQL injection protection
+
+
+📊 DATABASE TABLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STAFF_ACCOUNTS (New - for staff/admin)
+├── id
+├── email
+├── password (hashed)
+├── first_name
+├── last_name
+├── role (admin/staff)
+├── contact
+├── status (active/inactive/on_leave)
+├── join_date
+└── created_at
+
+USERINFO (Existing - for customers)
+├── id
+├── email
+├── password
+├── role
+└── ...
+
+
+🆘 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Problem: Can't login with admin@bluelife.com
+✅ Solution: 
+   1. Check if SQL was executed successfully
+   2. Run this query in phpMyAdmin:
+      SELECT * FROM staff_accounts WHERE email = 'admin@bluelife.com';
+   3. If no results, run the SQL script again
+
+❌ Problem: "Invalid email or password" error
+✅ Solution:
+   1. Make sure you're using correct credentials
+   2. Check caps lock is OFF
+   3. Try clearing browser cache
+   4. Verify database name is 'system' in both:
+      - db_config.php
+      - db_connection.php
+
+❌ Problem: Staff Management page shows "Access denied"
+✅ Solution:
+   1. Make sure you're logged in as admin
+   2. Only admin role can access Staff Management
+   3. Check session by adding to any page:
+      <?php
+      session_start();
+      echo "Role: " . $_SESSION['role'];
+      ?>
+
+
+📞 NEED HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If you encounter any issues:
+1. Check browser console (F12) for JavaScript errors
+2. Check PHP error logs
+3. Verify all files are uploaded correctly
+4. Ensure XAMPP MySQL is running
+
+
+═══════════════════════════════════════════════════════════════
+                   🎉 SETUP COMPLETE! 🎉
+═══════════════════════════════════════════════════════════════
